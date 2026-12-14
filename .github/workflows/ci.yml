@@ -19,7 +19,7 @@ on:
         default: ''
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build-and-test:
@@ -41,13 +41,12 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build and Run Tests
-        env:
-          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: ./gradlew test assembleDebug
 
   release:
     name: Release App
+    permissions:
+      contents: write
     needs: build-and-test
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.release == true }}
     runs-on: ubuntu-latest
