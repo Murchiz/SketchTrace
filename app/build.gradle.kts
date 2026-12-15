@@ -87,7 +87,25 @@ android {
   buildToolsVersion = "37.0.0"
 }
 
+// AGP resolves the Lint tool separately from the buildscript and app classpaths.
+configurations.matching { it.name == "androidLintTool" }.configureEach {
+  dependencyConstraints.add(project.dependencies.constraints.create("com.google.guava:guava:33.7.2-jre") {
+    because("CVE-2026-102554 in the Lint tool")
+  })
+  listOf("bcprov", "bcpkix", "bcutil").forEach { module ->
+    dependencyConstraints.add(project.dependencies.constraints.create("org.bouncycastle:$module-jdk18on:1.86") {
+      because("Keep Bouncy Castle aligned when fixing CVE-2026-13506 and CVE-2026-8763")
+    })
+  }
+}
+
 dependencies {
+  constraints {
+    implementation("com.google.guava:guava:33.7.2-android") {
+      because("CVE-2026-102554 in the Android runtime dependency")
+    }
+  }
+
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.accompanist.permissions)
   implementation(libs.androidx.activity.compose)
