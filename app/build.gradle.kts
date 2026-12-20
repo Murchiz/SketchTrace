@@ -89,7 +89,7 @@ android {
 
 // AGP resolves the Lint tool separately from the buildscript and app classpaths.
 configurations.matching { it.name == "androidLintTool" }.configureEach {
-  dependencyConstraints.add(project.dependencies.constraints.create("com.google.guava:guava:33.7.2-jre") {
+  dependencyConstraints.add(project.dependencies.constraints.create("com.google.guava:guava:33.8.0-android") {
     because("CVE-2026-102554 in the Lint tool")
   })
   listOf("bcprov", "bcpkix", "bcutil").forEach { module ->
@@ -101,7 +101,7 @@ configurations.matching { it.name == "androidLintTool" }.configureEach {
 
 dependencies {
   constraints {
-    implementation("com.google.guava:guava:33.7.2-android") {
+    implementation("com.google.guava:guava:33.8.0-android") {
       because("CVE-2026-102554 in the Android runtime dependency")
     }
   }
