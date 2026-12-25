@@ -2,7 +2,7 @@
 buildscript {
   dependencies {
     constraints {
-      add("classpath", "com.google.guava:guava:33.7.2-jre") {
+      add("classpath", "com.google.guava:guava:33.8.0-android") {
         because("CVE-2026-102554 in the Android build tools")
       }
       listOf("bcprov", "bcpkix", "bcutil").forEach { module ->
